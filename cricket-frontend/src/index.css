@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sports-dark: #0a0c15;
+  --color-sports-card: #111827;
+  --color-sports-border: #1f2937;
+  --color-sports-neon: #00f3ff;
+  --color-sports-accent: #3b82f6;
+  --color-sports-success: #10b981;
+  --color-sports-danger: #ef4444;
+  --color-sports-warning: #f59e0b;
+
+  --font-sports: Rajdhani, Inter, system-ui;
+  --font-display: Teko, system-ui;
+
+  --animate-pulse-slow: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 2s ease-in-out infinite;
+  --animate-slide-up: slideUp 0.3s ease-out;
+  --animate-bounce-in: bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(0, 243, 255, 0.8);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--color-sports-dark);
+    color: white;
+    overflow-x: hidden;
+    font-family: var(--font-sports);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-sports-card);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-sports-accent);
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background-color: color-mix(
+      in srgb,
+      var(--color-sports-card) 80%,
+      transparent
+    );
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--color-sports-border);
+    border-radius: 1rem;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      var(--color-sports-neon),
+      var(--color-sports-accent)
+    );
+    background-clip: text;
+    color: transparent;
+  }
+
+  .stat-card {
+    background-color: color-mix(
+      in srgb,
+      var(--color-sports-card) 80%,
+      transparent
+    );
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--color-sports-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--color-sports-accent) 50%,
+      transparent
+    );
+  }
+
+  .control-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .control-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .control-btn:active {
+    transform: scale(0.95);
+  }
+
+  .btn-primary {
+    background-color: var(--color-sports-accent);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--color-sports-accent) 80%, black);
+    transform: scale(1.05);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  .btn-danger {
+    background-color: var(--color-sports-danger);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-danger:hover {
+    background-color: color-mix(in srgb, var(--color-sports-danger) 80%, black);
+    transform: scale(1.05);
+  }
+
+  .btn-danger:active {
+    transform: scale(0.95);
+  }
+
+  .btn-success {
+    background-color: var(--color-sports-success);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-success:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-sports-success) 80%,
+      black
+    );
+    transform: scale(1.05);
+  }
+
+  .btn-success:active {
+    transform: scale(0.95);
+  }
+
+  .btn-warning {
+    background-color: var(--color-sports-warning);
+    color: black;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-warning:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-sports-warning) 80%,
+      black
+    );
+    transform: scale(1.05);
+  }
+
+  .btn-warning:active {
+    transform: scale(0.95);
+  }
+
+  .btn-secondary {
+    background-color: var(--color-sports-border);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--color-sports-border) 80%, white);
+    transform: scale(1.05);
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.95);
+  }
+
+  .glass-panel {
+    background-color: color-mix(
+      in srgb,
+      var(--color-sports-dark) 90%,
+      transparent
+    );
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-sports-border);
+    border-radius: 1rem;
+  }
+
+  .sports-font {
+    font-family: var(--font-sports);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .teko-font {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-slow {
+    animation: var(--animate-pulse-slow);
+  }
+
+  .animate-glow {
+    animation: var(--animate-glow);
+  }
+
+  .animate-slide-up {
+    animation: var(--animate-slide-up);
+  }
+
+  .animate-bounce-in {
+    animation: var(--animate-bounce-in);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-5deg);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 5s ease-in-out infinite;
+}
